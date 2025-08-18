@@ -125,6 +125,16 @@
       }
       .btn{ font-size: 1.12rem; padding: 16px 28px; }
     }
+
+    /* Countdown alanı */
+    .countdown-section{
+      margin-top: 30px;
+    }
+    .countdown-section p{
+      margin-bottom: 16px;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
   </style>
 </head>
 <body>
@@ -136,36 +146,50 @@
     <nav class="links" aria-label="Oyun bağlantıları">
       <a class="btn" href="-" target="_blank" rel="noopener">-</a>
     </nav>
-        <!-- Geri sayım alanı -->
+
+    <!-- Geri sayım alanı (İngilizce + ikon) -->
     <section class="countdown-section">
       <p id="countdown-text">
-        Başlangıca kalan süre: <span id="countdown">10</span> saniye
+        🎂 Birthday countdown: <span id="countdown">--</span>
       </p>
       <a id="auto-link" href="https://teabird.netlify.app/" target="_blank" 
          class="btn" style="pointer-events:none; opacity:0.6;">
-        Etkinliği Başlat
+        🎉 Celebrate Now
       </a>
     </section>
   </main>
+
   <script>
-    let timeLeft = 10; // saniye
+    // 🎯 Hedef tarih: 15 Kasım 2025 00:00 (İstanbul, UTC+3)
+    // Cihaz saatinden bağımsız olarak İstanbul saatine göre oluşturmak için +03:00 offset kullandık.
+    const targetDate = new Date("2025-11-15T00:00:00+03:00").getTime();
+
     const countdownEl = document.getElementById("countdown");
-    const link = document.getElementById("auto-link");
-    const text = document.getElementById("countdown-text");
+    const textEl = document.getElementById("countdown-text");
+    const linkEl = document.getElementById("auto-link");
 
-    const timer = setInterval(() => {
-      timeLeft--;
-      countdownEl.textContent = timeLeft;
+    const tick = () => {
+      const now = Date.now(); // cihaz saati kullanılır (not: kullanıcı değiştirebilir)
+      const distance = targetDate - now;
 
-      if (timeLeft <= 0) {
+      if (distance <= 0) {
         clearInterval(timer);
-        text.textContent = "Süre doldu!";
-        // butonu aktif et
-        link.style.pointerEvents = "auto";
-        link.style.opacity = "1";
+        textEl.textContent = "🎂 Happy Birthday! 🎉";
+        linkEl.style.pointerEvents = "auto";
+        linkEl.style.opacity = "1";
+        return;
       }
-    }, 1000);
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownEl.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    };
+
+    const timer = setInterval(tick, 1000);
+    tick(); // sayfa yüklenince hemen güncelle
   </script>
 </body>
 </html>
-
