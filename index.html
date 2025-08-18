@@ -136,6 +136,36 @@
     <nav class="links" aria-label="Oyun bağlantıları">
       <a class="btn" href="-" target="_blank" rel="noopener">-</a>
     </nav>
+        <!-- Geri sayım alanı -->
+    <section class="countdown-section">
+      <p id="countdown-text">
+        Başlangıca kalan süre: <span id="countdown">10</span> saniye
+      </p>
+      <a id="auto-link" href="https://teabird.netlify.app/" target="_blank" 
+         class="btn" style="pointer-events:none; opacity:0.6;">
+        Etkinliği Başlat
+      </a>
+    </section>
   </main>
+  <script>
+    let timeLeft = 10; // saniye
+    const countdownEl = document.getElementById("countdown");
+    const link = document.getElementById("auto-link");
+    const text = document.getElementById("countdown-text");
+
+    const timer = setInterval(() => {
+      timeLeft--;
+      countdownEl.textContent = timeLeft;
+
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        text.textContent = "Süre doldu!";
+        // butonu aktif et
+        link.style.pointerEvents = "auto";
+        link.style.opacity = "1";
+      }
+    }, 1000);
+  </script>
 </body>
 </html>
+
